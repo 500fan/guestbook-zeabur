@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>留言板 (Blob版)</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💬 留言板</h1>
+      <p class="subtitle">Vercel Blob + Redis 持久化版</p>
+    </header>
+
+    <div class="form-card">
+      <div class="form-top">
+        <div class="avatar-upload">
+          <div id="avatarPreview" class="avatar-preview">
+            <span class="avatar-placeholder">📷</span>
+            <img id="avatarImg" src="" alt="头像" class="hidden">
+          </div>
+          <label class="avatar-label" title="上传头像">
+            换头像
+            <input type="file" id="avatarInput" accept="image/*" hidden>
+          </label>
+        </div>
+        <div class="form-fields">
+          <input type="text" id="nickname" placeholder="你的昵称" maxlength="20">
+          <textarea id="content" placeholder="说点什么..." rows="3" maxlength="500"></textarea>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" id="emojiBtn" class="tool-btn">😊 表情</button>
+        <label class="tool-btn">
+          🖼️ 图片
+          <input type="file" id="imageInput" accept="image/*" hidden>
+        </label>
+        <span id="charCount" class="char-count">0/500</span>
+        <button type="button" id="submitBtn" class="submit-btn">发送 🚀</button>
+      </div>
+
+      <div id="emojiPicker" class="emoji-picker hidden">
+        <div class="emoji-tabs">
+          <button class="emoji-tab active" data-cat="smileys">😀</button>
+          <button class="emoji-tab" data-cat="gestures">👋</button>
+          <button class="emoji-tab" data-cat="hearts">❤️</button>
+          <button class="emoji-tab" data-cat="animals">🐱</button>
+          <button class="emoji-tab" data-cat="food">🍕</button>
+          <button class="emoji-tab" data-cat="objects">🎉</button>
+        </div>
+        <div id="emojiGrid" class="emoji-grid"></div>
+      </div>
+
+      <div id="imagePreview" class="image-preview hidden">
+        <img id="previewImg" src="" alt="预览">
+        <button id="removeImg" class="remove-img">✕</button>
+      </div>
+    </div>
+
+    <div id="messages" class="messages">
+      <div class="loading">加载中...</div>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
